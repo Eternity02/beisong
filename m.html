@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>随机字符串显示</title>
+    <!-- 引入jQuery -->
+    <script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        .button-container {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #result {
+            min-height: 80px;
+            padding: 20px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            font-size: 18px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <button id="btn1">马原</button>
+        <button id="btn2">新思想</button>
+        <button id="btn3">史纲</button>
+        <button id="btn4">思修</button>
+
+    </div>
+    <div id="result">点击上方按钮显示随机字符串...</div>
+
+    <script>
+        // 定义4个对应的字符串数组
+        const arr1 = [
+            "1.联系的观点",
+            "2.发展的观点",
+            "3.矛盾的同一性与斗争性辩证统一",
+            "4.矛盾具有普遍性和客观性",
+            "5.矛盾具有特殊性",
+            "6.矛盾的普遍性与特殊性辩证统一",
+            "7.两点论和重点论的统一",
+            "8.原因与结果辩证统一",
+            "9.必然与偶然辩证统一",
+            "10.现象与本质辩证统一",
+            "11.客观规律性与人的主观能动性的统一",
+            "12.实践是人与自然关系的基础(人与自然的关系)",
+            "13.实践与认识的辩证统一关系",
+            "14.认识过程是反复性和无限性的统一(实践与认识的辩证运动过程)",
+            "15.感性认识与理性认识辩证统一",
+            "16.非理性因素对认识过程的推动作用(认识的影响因素)",
+            "17.真理的一元性和客观性(真理的本质)",
+            "18.真理的绝对性与相对性辩证统一",
+            "19.真理与谬误辩证统一",
+            "20.真理与价值辩证统一",
+            "21.实践标准",
+            "22.坚持守正与创新的辩证统一",
+            "23.努力实现理论创新和实践创新的良性互动",
+            "24.科学技术在社会发展中的作用(科技是一把双刃剑",
+            "25.改革在社会发展中的作用",
+            "26.人民群众的作"
+        ];
+        const arr2 = [
+           '1.关于“历史进程”的开放式线索答案',
+            '2.马克思主义中国化时代化',
+            '3. “两个结合”',
+            '4.“两个确立”',
+            '5.中国式现代化',
+            '6.推动高质量发展',
+            '7.发展新质生产力(结合高质量发展、中国式现代化)',
+            '8.高水平自立自强与科技创新',
+            '9.构建高水平社会主义市场经济体制、坚持“两个毫不动摇”',
+            '10.贯彻新发展理念是新时代我国发展壮大的必由之路',
+            '11.全面深化改革开放',
+            '12.社 会 主 义 民 主 、 全 过 程 人 民 民 主',
+            '13.文 化 自 信',
+            '14.生 态 文 明',
+            '15.团结奋斗是中国人民创造历史伟业的必由之路',
+            '16.中 国 特 色 社 会 主 义'
+        ];
+        const arr3 = [
+            "1.近代以来、民族复兴和为什么要革命",
+            "2.过 去的 探 索 失 败",
+            "3.马克思主义的传入与中国人民的最终选择",
+            "4.百 年 来 党 的 伟 大 成 就 、 贡 献 (历 史 进 程 )",
+            "5.党 成 立 的 历 史 必 然 与 现 实 意 义",
+            "6.新中国成立的意义",
+            "7.社会主义制度确立的意义",
+            "8.改革开放的历史进程和意义",
+            "9.辛亥革命(孙中山)",
+            "10.新文化运动",
+            "11.五四运动",
+            "12.大革命与中国革命道路探索",
+            "13.抗日战争"
+        ];
+        const arr4 = [
+            '1.关于“理想”的原理',
+            '2.人生价值',
+            '3.奋斗是青春最亮丽的底色',
+            '4.中国精神',
+            '5.红色资源、红色血脉',
+            '6.爱国主义',
+            '7.改革创新',
+            '8.社会主义核心价值观',
+            '9.中华传统美德',
+            '10.革命道德',
+            '11.个人品德',
+            '12.社会公德',
+            '13.家风、家庭美德',
+            '14.道德模范',
+            '15.诚 信',
+            '16.公共生活需要公共秩序(网络生活也是公共生活)',
+            '17.网络生活中的道德与法律',
+            '18.德治与法治',
+            '19.全面依法治国',
+            '20.宪法至上与权威',
+            '21.权利义务关系'
+
+        ];
+
+        // 等待页面加载完成
+        $(document).ready(function() {
+            // 按钮1点击事件
+            $("#btn1").click(function() {
+                showRandomString(arr1);
+            });
+
+            // 按钮2点击事件
+            $("#btn2").click(function() {
+                showRandomString(arr2);
+            });
+
+            // 按钮3点击事件
+            $("#btn3").click(function() {
+                showRandomString(arr3);
+            });
+
+            // 按钮4点击事件
+            $("#btn4").click(function() {
+                showRandomString(arr4);
+            });
+
+            // 随机显示数组中字符串的函数
+            function showRandomString(arr) {
+                // 生成随机索引
+                const randomIndex = Math.floor(Math.random() * arr.length);
+                // 显示随机字符串
+                $("#result").text(arr[randomIndex]);
+                // 添加简单的显示动画
+                $("#result").fadeOut(100).fadeIn(300);
+            }
+        });
+    </script>
+</body>
+</html>
